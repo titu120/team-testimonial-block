@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build files
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# Environment files
+.env
+.env.local
+
+# Temporary files
+*.tmp
+*.temp

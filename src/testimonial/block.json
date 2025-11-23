@@ -1,0 +1,93 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ttbp/testimonial",
+	"title": "Testimonial",
+	"category": "common",
+	"icon": "star-filled",
+	"description": "Display a customer testimonial with rating, quote, and author information.",
+	"keywords": [
+		"testimonial",
+		"review",
+		"quote",
+		"customer"
+	],
+	"textdomain": "team-testimonial-blocks-pro",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"attributes": {
+		"authorName": {
+			"type": "string",
+			"default": "Jane Smith"
+		},
+		"authorPosition": {
+			"type": "string",
+			"default": "Marketing Director"
+		},
+		"authorCompany": {
+			"type": "string",
+			"default": "ABC Company"
+		},
+		"authorImage": {
+			"type": "string",
+			"default": ""
+		},
+		"authorImageId": {
+			"type": "number",
+			"default": 0
+		},
+		"testimonialText": {
+			"type": "string",
+			"default": "This is an amazing product! Highly recommended."
+		},
+		"rating": {
+			"type": "number",
+			"default": 5
+		},
+		"showRating": {
+			"type": "boolean",
+			"default": true
+		},
+		"styleVariation": {
+			"type": "string",
+			"default": "style-1"
+		},
+		"imageShape": {
+			"type": "string",
+			"default": "circle"
+		},
+		"showQuoteIcon": {
+			"type": "boolean",
+			"default": true
+		},
+		"backgroundColor": {
+			"type": "string",
+			"default": "#f9f9f9"
+		},
+		"textColor": {
+			"type": "string",
+			"default": "#333333"
+		},
+		"enableSchema": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": true,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"text": true,
+			"background": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		}
+	}
+}
