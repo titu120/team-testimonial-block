@@ -1,0 +1,298 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ttbp/team-section",
+	"title": "Team Section",
+	"category": "widgets",
+	"icon": "groups",
+	"description": "Showcase team members in various layouts and designs.",
+	"keywords": [
+		"team",
+		"members",
+		"team members",
+		"staff"
+	],
+	"textdomain": "team-testimonial-blocks-pro",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "wide"
+		},
+		"members": {
+			"type": "array",
+			"default": [
+				{
+					"background": {
+						"color": "#ffffff"
+					},
+					"border": {
+						"radius": "0px"
+					},
+					"shadow": [],
+					"photo": {
+						"id": null,
+						"url": "",
+						"alt": "",
+						"title": ""
+					},
+					"photoBorder": {
+						"radius": "50%"
+					},
+					"name": "Martin",
+					"nameColor": "#333333",
+					"title": "Founder",
+					"titleColor": "#333333",
+					"separator": {
+						"width": "20%",
+						"height": "3px",
+						"color": "#777777"
+					},
+					"bio": "I am a self-motivated and self-taught professional who likes to solve problems.",
+					"bioColor": "#333333",
+					"social": [
+						{
+							"link": "#",
+							"icon": {
+								"class": "fab fa-facebook-f"
+							}
+						},
+						{
+							"link": "#",
+							"icon": {
+								"class": "fab fa-twitter"
+							}
+						},
+						{
+							"link": "#",
+							"icon": {
+								"class": "fab fa-linkedin-in"
+							}
+						}
+					],
+					"socialIconColors": {
+						"color": "#ffffff",
+						"bg": "#4527a4"
+					}
+				},
+				{
+					"background": {
+						"color": "#ffffff"
+					},
+					"border": {
+						"radius": "0px"
+					},
+					"shadow": [],
+					"photo": {
+						"id": null,
+						"url": "",
+						"alt": "",
+						"title": ""
+					},
+					"photoBorder": {
+						"radius": "50%"
+					},
+					"name": "Mary",
+					"nameColor": "#333333",
+					"title": "Co-Founder",
+					"titleColor": "#333333",
+					"separator": {
+						"width": "20%",
+						"height": "3px",
+						"color": "#777777"
+					},
+					"bio": "I am a self-motivated and self-taught professional who likes to solve problems.",
+					"bioColor": "#333333",
+					"social": [
+						{
+							"link": "#",
+							"icon": {
+								"class": "fab fa-facebook-f"
+							}
+						},
+						{
+							"link": "#",
+							"icon": {
+								"class": "fab fa-twitter"
+							}
+						},
+						{
+							"link": "#",
+							"icon": {
+								"class": "fab fa-linkedin-in"
+							}
+						}
+					],
+					"socialIconColors": {
+						"color": "#ffffff",
+						"bg": "#4527a4"
+					}
+				},
+				{
+					"background": {
+						"color": "#ffffff"
+					},
+					"border": {
+						"radius": "0px"
+					},
+					"shadow": [],
+					"photo": {
+						"id": null,
+						"url": "",
+						"alt": "",
+						"title": ""
+					},
+					"photoBorder": {
+						"radius": "50%"
+					},
+					"name": "John Doe",
+					"nameColor": "#333333",
+					"title": "CEO",
+					"titleColor": "#333333",
+					"separator": {
+						"width": "20%",
+						"height": "3px",
+						"color": "#777777"
+					},
+					"bio": "I am a self-motivated and self-taught professional who likes to solve problems.",
+					"bioColor": "#333333",
+					"social": [
+						{
+							"link": "#",
+							"icon": {
+								"class": "fab fa-facebook-f"
+							}
+						},
+						{
+							"link": "#",
+							"icon": {
+								"class": "fab fa-twitter"
+							}
+						},
+						{
+							"link": "#",
+							"icon": {
+								"class": "fab fa-linkedin-in"
+							}
+						}
+					],
+					"socialIconColors": {
+						"color": "#ffffff",
+						"bg": "#4527a4"
+					}
+				}
+			]
+		},
+		"columns": {
+			"type": "object",
+			"default": {
+				"desktop": 3,
+				"tablet": 2,
+				"mobile": 1
+			}
+		},
+		"columnGap": {
+			"type": "string",
+			"default": "30px"
+		},
+		"rowGap": {
+			"type": "string",
+			"default": "30px"
+		},
+		"layout": {
+			"type": "string",
+			"default": "vertical"
+		},
+		"textAlign": {
+			"type": "string",
+			"default": "center"
+		},
+		"padding": {
+			"type": "object",
+			"default": {
+				"vertical": "50px",
+				"horizontal": "20px"
+			}
+		},
+		"photoWidth": {
+			"type": "string",
+			"default": "170px"
+		},
+		"photoMargin": {
+			"type": "object",
+			"default": {
+				"side": 4,
+				"bottom": "20px"
+			}
+		},
+		"nameMargin": {
+			"type": "object",
+			"default": {
+				"side": 4,
+				"bottom": "10px"
+			}
+		},
+		"isTitle": {
+			"type": "boolean",
+			"default": true
+		},
+		"titleMargin": {
+			"type": "object",
+			"default": {
+				"side": 4,
+				"bottom": "10px"
+			}
+		},
+		"isSep": {
+			"type": "boolean",
+			"default": true
+		},
+		"sepMargin": {
+			"type": "object",
+			"default": {
+				"side": 4,
+				"bottom": "15px"
+			}
+		},
+		"isBio": {
+			"type": "boolean",
+			"default": true
+		},
+		"bioMargin": {
+			"type": "object",
+			"default": {
+				"side": 4,
+				"bottom": "15px"
+			}
+		},
+		"isSocial": {
+			"type": "boolean",
+			"default": true
+		},
+		"socialSize": {
+			"type": "string",
+			"default": "22px"
+		},
+		"socialIconMargin": {
+			"type": "object",
+			"default": {
+				"side": 2,
+				"vertical": "10px",
+				"horizontal": "10px"
+			}
+		},
+		"isLinkNewTab": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false
+	}
+}

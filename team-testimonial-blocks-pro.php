@@ -96,6 +96,14 @@ class TTBP_Team_Testimonial_Blocks_Pro {
 	 * Enqueue block assets (frontend and editor)
 	 */
 	public function enqueue_block_assets() {
+		// Enqueue FontAwesome for social icons
+		wp_enqueue_style(
+			'ttbp-fontawesome',
+			'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
+			array(),
+			'6.4.0'
+		);
+
 		// Enqueue frontend styles
 		$style_path = TTBP_PLUGIN_DIR . 'assets/css/style.css';
 		if ( file_exists( $style_path ) ) {

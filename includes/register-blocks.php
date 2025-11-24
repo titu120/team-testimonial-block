@@ -17,7 +17,7 @@ class TTBP_Register_Blocks {
 	 */
 	public static function init() {
 		$blocks = array(
-			'team-member',
+			'team-section',
 			'testimonial',
 		);
 
