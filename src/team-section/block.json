@@ -16,6 +16,7 @@
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
 	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
 	"attributes": {
 		"align": {
 			"type": "string",
@@ -39,12 +40,29 @@
 						"title": ""
 					},
 					"photoBorder": {
-						"radius": "50%"
+						"radius": "50%",
+						"width": "0px",
+						"style": "none",
+						"color": "#e0e0e0"
 					},
 					"name": "Martin",
 					"nameColor": "#333333",
+					"nameTypo": {
+						"fontSize": "20px",
+						"fontWeight": 600,
+						"lineHeight": "1.2",
+						"letterSpacing": "0px",
+						"textTransform": "none"
+					},
 					"title": "Founder",
 					"titleColor": "#333333",
+					"titleTypo": {
+						"fontSize": "16px",
+						"fontWeight": 400,
+						"lineHeight": "1.5",
+						"letterSpacing": "0px",
+						"textTransform": "none"
+					},
 					"separator": {
 						"width": "20%",
 						"height": "3px",
@@ -52,6 +70,13 @@
 					},
 					"bio": "I am a self-motivated and self-taught professional who likes to solve problems.",
 					"bioColor": "#333333",
+					"bioTypo": {
+						"fontSize": "15px",
+						"fontWeight": 400,
+						"lineHeight": "1.6",
+						"letterSpacing": "0px",
+						"textTransform": "none"
+					},
 					"social": [
 						{
 							"link": "#",
@@ -73,8 +98,11 @@
 						}
 					],
 					"socialIconColors": {
-						"color": "#ffffff",
-						"bg": "#4527a4"
+						"color": "#4e4e4e",
+						"bg": "transparent",
+						"hoverColor": "#333333",
+						"fontSize": "22px",
+						"padding": "8px"
 					}
 				},
 				{
@@ -92,12 +120,29 @@
 						"title": ""
 					},
 					"photoBorder": {
-						"radius": "50%"
+						"radius": "50%",
+						"width": "0px",
+						"style": "none",
+						"color": "#e0e0e0"
 					},
 					"name": "Mary",
 					"nameColor": "#333333",
+					"nameTypo": {
+						"fontSize": "20px",
+						"fontWeight": 600,
+						"lineHeight": "1.2",
+						"letterSpacing": "0px",
+						"textTransform": "none"
+					},
 					"title": "Co-Founder",
 					"titleColor": "#333333",
+					"titleTypo": {
+						"fontSize": "16px",
+						"fontWeight": 400,
+						"lineHeight": "1.5",
+						"letterSpacing": "0px",
+						"textTransform": "none"
+					},
 					"separator": {
 						"width": "20%",
 						"height": "3px",
@@ -105,6 +150,13 @@
 					},
 					"bio": "I am a self-motivated and self-taught professional who likes to solve problems.",
 					"bioColor": "#333333",
+					"bioTypo": {
+						"fontSize": "15px",
+						"fontWeight": 400,
+						"lineHeight": "1.6",
+						"letterSpacing": "0px",
+						"textTransform": "none"
+					},
 					"social": [
 						{
 							"link": "#",
@@ -126,8 +178,11 @@
 						}
 					],
 					"socialIconColors": {
-						"color": "#ffffff",
-						"bg": "#4527a4"
+						"color": "#4e4e4e",
+						"bg": "transparent",
+						"hoverColor": "#333333",
+						"fontSize": "22px",
+						"padding": "8px"
 					}
 				},
 				{
@@ -145,12 +200,29 @@
 						"title": ""
 					},
 					"photoBorder": {
-						"radius": "50%"
+						"radius": "50%",
+						"width": "0px",
+						"style": "none",
+						"color": "#e0e0e0"
 					},
 					"name": "John Doe",
 					"nameColor": "#333333",
+					"nameTypo": {
+						"fontSize": "20px",
+						"fontWeight": 600,
+						"lineHeight": "1.2",
+						"letterSpacing": "0px",
+						"textTransform": "none"
+					},
 					"title": "CEO",
 					"titleColor": "#333333",
+					"titleTypo": {
+						"fontSize": "16px",
+						"fontWeight": 400,
+						"lineHeight": "1.5",
+						"letterSpacing": "0px",
+						"textTransform": "none"
+					},
 					"separator": {
 						"width": "20%",
 						"height": "3px",
@@ -158,6 +230,13 @@
 					},
 					"bio": "I am a self-motivated and self-taught professional who likes to solve problems.",
 					"bioColor": "#333333",
+					"bioTypo": {
+						"fontSize": "15px",
+						"fontWeight": 400,
+						"lineHeight": "1.6",
+						"letterSpacing": "0px",
+						"textTransform": "none"
+					},
 					"social": [
 						{
 							"link": "#",
@@ -179,8 +258,11 @@
 						}
 					],
 					"socialIconColors": {
-						"color": "#ffffff",
-						"bg": "#4527a4"
+						"color": "#4e4e4e",
+						"bg": "transparent",
+						"hoverColor": "#333333",
+						"fontSize": "22px",
+						"padding": "8px"
 					}
 				}
 			]

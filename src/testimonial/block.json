@@ -30,12 +30,13 @@
 			"default": "ABC Company"
 		},
 		"authorImage": {
-			"type": "string",
-			"default": ""
-		},
-		"authorImageId": {
-			"type": "number",
-			"default": 0
+			"type": "object",
+			"default": {
+				"id": null,
+				"url": "",
+				"alt": "",
+				"title": ""
+			}
 		},
 		"testimonialText": {
 			"type": "string",
@@ -61,17 +62,137 @@
 			"type": "boolean",
 			"default": true
 		},
-		"backgroundColor": {
-			"type": "string",
-			"default": "#f9f9f9"
-		},
-		"textColor": {
-			"type": "string",
-			"default": "#333333"
-		},
 		"enableSchema": {
 			"type": "boolean",
 			"default": true
+		},
+		"background": {
+			"type": "object",
+			"default": {
+				"color": "#f9f9f9"
+			}
+		},
+		"border": {
+			"type": "object",
+			"default": {
+				"width": "0px",
+				"style": "none",
+				"color": "#e0e0e0",
+				"radius": "0px",
+				"sides": "all"
+			}
+		},
+		"shadow": {
+			"type": "array",
+			"default": []
+		},
+		"separator": {
+			"type": "object",
+			"default": {
+				"width": "20%",
+				"height": "3px",
+				"color": "#777777"
+			}
+		},
+		"photoBorder": {
+			"type": "object",
+			"default": {
+				"radius": "50%",
+				"width": "0px",
+				"style": "none",
+				"color": "#e0e0e0"
+			}
+		},
+		"testimonialColor": {
+			"type": "string",
+			"default": "#333333"
+		},
+		"testimonialTypo": {
+			"type": "object",
+			"default": {
+				"fontSize": "16px",
+				"fontWeight": 400,
+				"lineHeight": "1.6",
+				"letterSpacing": "0px",
+				"textTransform": "none"
+			}
+		},
+		"authorNameColor": {
+			"type": "string",
+			"default": "#333333"
+		},
+		"authorNameTypo": {
+			"type": "object",
+			"default": {
+				"fontSize": "18px",
+				"fontWeight": 600,
+				"lineHeight": "1.2",
+				"letterSpacing": "0px",
+				"textTransform": "none"
+			}
+		},
+		"authorPositionColor": {
+			"type": "string",
+			"default": "#666666"
+		},
+		"authorPositionTypo": {
+			"type": "object",
+			"default": {
+				"fontSize": "14px",
+				"fontWeight": 400,
+				"lineHeight": "1.5",
+				"letterSpacing": "0px",
+				"textTransform": "none"
+			}
+		},
+		"authorCompanyColor": {
+			"type": "string",
+			"default": "#666666"
+		},
+		"authorCompanyTypo": {
+			"type": "object",
+			"default": {
+				"fontSize": "14px",
+				"fontWeight": 400,
+				"lineHeight": "1.5",
+				"letterSpacing": "0px",
+				"textTransform": "none"
+			}
+		},
+		"ratingColor": {
+			"type": "string",
+			"default": "#ffc107"
+		},
+		"quoteIconColor": {
+			"type": "string",
+			"default": "#333333"
+		},
+		"isName": {
+			"type": "boolean",
+			"default": true
+		},
+		"isPosition": {
+			"type": "boolean",
+			"default": true
+		},
+		"isCompany": {
+			"type": "boolean",
+			"default": true
+		},
+		"isSeparator": {
+			"type": "boolean",
+			"default": false
+		},
+		"padding": {
+			"type": "object",
+			"default": {
+				"vertical": "30px",
+				"horizontal": "20px"
+			}
+		},
+		"textAlign": {
+			"type": "string",
+			"default": "left"
 		}
 	},
 	"supports": {
@@ -80,14 +201,6 @@
 		"spacing": {
 			"margin": true,
 			"padding": true
-		},
-		"color": {
-			"text": true,
-			"background": true
-		},
-		"typography": {
-			"fontSize": true,
-			"lineHeight": true
 		}
 	}
 }

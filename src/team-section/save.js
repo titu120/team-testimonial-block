@@ -66,7 +66,7 @@ export default function save( { attributes } ) {
 					const borderWidth = member.border?.width || '0px';
 					const borderStyle = member.border?.style || 'none';
 					const borderColor = member.border?.color || '#e0e0e0';
-					
+
 					// Check if border should be applied (width is not 0px and style is not none)
 					if (borderWidth && borderWidth !== '0px' && borderWidth !== '0' && borderStyle && borderStyle !== 'none') {
 						// Handle border sides
@@ -118,16 +118,26 @@ export default function save( { attributes } ) {
 							itemType="https://schema.org/Person"
 						>
 							{member.photo?.url && (
-								<div 
-									className="member-photo" 
+								<div
+									className="member-photo"
 									style={{
 										width: photoWidth,
-										margin: layout === 'horizontal' 
-											? '0 20px 0 0' 
+										margin: layout === 'horizontal'
+											? '0 20px 0 0'
 											: `${photoMargin.bottom} auto ${photoMargin.bottom} auto`,
 										borderRadius: member.photoBorder?.radius || '50%',
 										overflow: 'hidden',
-										display: 'inline-block'
+										display: 'inline-block',
+										borderWidth: (member.photoBorder?.width && member.photoBorder?.width !== '0px' && member.photoBorder?.width !== '0')
+											? member.photoBorder.width
+											: '0',
+										borderStyle: (member.photoBorder?.style && member.photoBorder?.style !== 'none')
+											? member.photoBorder.style
+											: 'none',
+										borderColor: (member.photoBorder?.width && member.photoBorder?.width !== '0px' && member.photoBorder?.width !== '0' && member.photoBorder?.style && member.photoBorder?.style !== 'none')
+											? (member.photoBorder.color || '#e0e0e0')
+											: 'transparent',
+										boxSizing: 'border-box'
 									}}
 								>
 									<img
@@ -139,10 +149,7 @@ export default function save( { attributes } ) {
 											width: '100%',
 											height: 'auto',
 											display: 'block',
-											borderRadius: member.photoBorder?.radius || '50%',
-											border: (member.photoBorder?.width && member.photoBorder?.width !== '0px' && member.photoBorder?.style && member.photoBorder?.style !== 'none')
-												? `${member.photoBorder.width} ${member.photoBorder.style} ${member.photoBorder.color || '#e0e0e0'}`
-												: 'none'
+											borderRadius: member.photoBorder?.radius || '50%'
 										}}
 									/>
 								</div>
@@ -153,6 +160,11 @@ export default function save( { attributes } ) {
 										className="member-name"
 										style={{
 											color: member.nameColor || '#333333',
+											fontSize: member.nameTypo?.fontSize || '20px',
+											fontWeight: member.nameTypo?.fontWeight || 600,
+											lineHeight: member.nameTypo?.lineHeight || '1.2',
+											letterSpacing: member.nameTypo?.letterSpacing || '0px',
+											textTransform: member.nameTypo?.textTransform || 'none',
 											margin: `0 0 ${nameMargin.bottom} 0`
 										}}
 										itemProp="name"
@@ -165,6 +177,11 @@ export default function save( { attributes } ) {
 										className="member-title"
 										style={{
 											color: member.titleColor || '#333333',
+											fontSize: member.titleTypo?.fontSize || '16px',
+											fontWeight: member.titleTypo?.fontWeight || 400,
+											lineHeight: member.titleTypo?.lineHeight || '1.5',
+											letterSpacing: member.titleTypo?.letterSpacing || '0px',
+											textTransform: member.titleTypo?.textTransform || 'none',
 											margin: `0 0 ${titleMargin.bottom} 0`
 										}}
 										itemProp="jobTitle"
@@ -189,8 +206,11 @@ export default function save( { attributes } ) {
 										className="member-bio"
 										style={{
 											color: member.bioColor || '#333',
-											fontSize: '15px',
-											fontWeight: 400,
+											fontSize: member.bioTypo?.fontSize || '15px',
+											fontWeight: member.bioTypo?.fontWeight || 400,
+											lineHeight: member.bioTypo?.lineHeight || '1.6',
+											letterSpacing: member.bioTypo?.letterSpacing || '0px',
+											textTransform: member.bioTypo?.textTransform || 'none',
 											margin: `0 0 ${bioMargin.bottom} 0`
 										}}
 										itemProp="description"
@@ -206,22 +226,49 @@ export default function save( { attributes } ) {
 											gap: socialIconMargin.horizontal || '10px'
 										}}
 									>
-										{member.social.map((social, socialIndex) => (
+										{member.social.map((social, socialIndex) => {
+											const iconColor = member.socialIconColors?.color || '#4e4e4e';
+											const iconBg = member.socialIconColors?.bg || 'transparent';
+											const iconFontSize = member.socialIconColors?.fontSize || socialSize || '22px';
+											const iconPadding = member.socialIconColors?.padding || '8px';
+											const hoverColor = member.socialIconColors?.hoverColor || iconColor;
+
+											// Calculate circle size: fontSize + padding on both sides
+											const fontSizeNum = parseInt(iconFontSize) || 22;
+											const paddingNum = parseInt(iconPadding) || 8;
+											const circleSize = fontSizeNum + (paddingNum * 2);
+
+											return (
 											<li key={socialIndex}>
 												<a
 													href={social.link || '#'}
 													target={isLinkNewTab ? '_blank' : '_self'}
 													rel={isLinkNewTab ? 'noreferrer noopener' : 'noreferrer'}
 													aria-label={`${member.name} - ${social.icon?.class?.replace('fab fa-', '').replace('-', ' ') || 'Social link'}`}
+													className="ttbp-social-icon-link"
 													style={{
-														color: '#4e4e4e',
-														fontSize: socialSize || '22px'
+														color: iconColor,
+														backgroundColor: iconBg,
+														fontSize: member.socialTypo?.fontSize || iconFontSize,
+														fontWeight: member.socialTypo?.fontWeight || 400,
+														width: `${circleSize}px`,
+														height: `${circleSize}px`,
+														padding: 0,
+														display: 'inline-flex',
+														alignItems: 'center',
+														justifyContent: 'center',
+														borderRadius: '50%',
+														textDecoration: 'none',
+														transition: 'all 0.3s ease'
 													}}
+													data-hover-color={hoverColor}
+													data-original-color={iconColor}
 												>
 													<i className={social.icon?.class || 'fab fa-facebook-f'}></i>
 												</a>
 											</li>
-										))}
+											);
+										})}
 									</ul>
 								)}
 							</div>
