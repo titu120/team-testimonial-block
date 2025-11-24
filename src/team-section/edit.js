@@ -20,9 +20,11 @@ import {
 	__experimentalColorGradientControl as ColorGradientControl
 } from '@wordpress/components';
 import { useState } from '@wordpress/element';
-import { trash, plus, chevronDown, chevronUp } from '@wordpress/icons';
+import { trash, plus, chevronDown, chevronUp, edit } from '@wordpress/icons';
+import { IconButton } from '@wordpress/components';
 
 export default function Edit( { attributes, setAttributes } ) {
+	const [expandedSections, setExpandedSections] = useState({});
 	const {
 		members = [],
 		columns = { desktop: 3, tablet: 2, mobile: 1 },
@@ -375,11 +377,35 @@ export default function Edit( { attributes, setAttributes } ) {
 
 								{/* Background Color */}
 								<div style={{ marginBottom: '15px' }}>
-									<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-										<label style={{ fontSize: '13px', fontWeight: 500 }}>
+									<div
+										style={{
+											display: 'flex',
+											alignItems: 'center',
+											justifyContent: 'space-between',
+											marginBottom: '8px',
+											cursor: 'pointer'
+										}}
+										onClick={() => {
+											const key = `background-${index}`;
+											setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+										}}
+									>
+										<label style={{ fontSize: '13px', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
 											{__('Background:', 'team-testimonial-blocks-pro')}
 										</label>
+										<Button
+											isSmall
+											icon={edit}
+											onClick={(e) => {
+												e.stopPropagation();
+												const key = `background-${index}`;
+												setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+											}}
+											style={{ minWidth: 'auto', padding: '4px' }}
+										/>
 									</div>
+									{expandedSections[`background-${index}`] && (
+										<div style={{ paddingLeft: '8px', borderLeft: '2px solid #e0e0e0' }}>
 									<div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
 										<label style={{
 											position: 'relative',
@@ -436,592 +462,801 @@ export default function Edit( { attributes, setAttributes } ) {
 											style={{ flex: 1 }}
 										/>
 						</div>
+									</div>
+									)}
 								</div>
 
 								{/* Name Color */}
 								<div style={{ marginBottom: '15px' }}>
-									<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-										<label style={{ fontSize: '13px', fontWeight: 500 }}>
+									<div
+										style={{
+											display: 'flex',
+											alignItems: 'center',
+											justifyContent: 'space-between',
+											marginBottom: '8px',
+											cursor: 'pointer'
+										}}
+										onClick={() => {
+											const key = `nameColor-${index}`;
+											setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+										}}
+									>
+										<label style={{ fontSize: '13px', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
 											{__('Name Color:', 'team-testimonial-blocks-pro')}
 										</label>
-									</div>
-									<div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-										<label style={{
-											position: 'relative',
-											cursor: 'pointer',
-											flexShrink: 0,
-											display: 'inline-block',
-											overflow: 'hidden',
-											borderRadius: '50%',
-											width: '32px',
-											height: '32px',
-											border: '1px solid #ddd',
-											backgroundColor: member.nameColor || '#333'
-										}}>
-											<div style={{
-												position: 'absolute',
-												top: 0,
-												left: 0,
-												width: '100%',
-												height: '100%',
-												backgroundColor: member.nameColor || '#333',
-												borderRadius: '50%',
-												pointerEvents: 'none'
-											}} />
-											<input
-												type="color"
-												value={member.nameColor || '#333'}
-												onChange={(e) => updateMember(index, { nameColor: e.target.value })}
-												style={{
-													position: 'relative',
-													width: '100%',
-													height: '100%',
-													border: 'none',
-													borderRadius: '50%',
-													cursor: 'pointer',
-													padding: 0,
-													margin: 0,
-													appearance: 'none',
-													WebkitAppearance: 'none',
-													MozAppearance: 'none',
-													overflow: 'hidden',
-													opacity: 0,
-													zIndex: 1
-												}}
-											/>
-										</label>
-										<TextControl
-											value={member.nameColor || '#333'}
-											onChange={(value) => updateMember(index, { nameColor: value })}
-											placeholder="#333"
-											style={{ flex: 1 }}
+										<Button
+											isSmall
+											icon={edit}
+											onClick={(e) => {
+												e.stopPropagation();
+												const key = `nameColor-${index}`;
+												setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+											}}
+											style={{ minWidth: 'auto', padding: '4px' }}
 										/>
 						</div>
+									{expandedSections[`nameColor-${index}`] && (
+										<div style={{ paddingLeft: '8px', borderLeft: '2px solid #e0e0e0' }}>
+											<div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+												<label style={{
+													position: 'relative',
+													cursor: 'pointer',
+													flexShrink: 0,
+													display: 'inline-block',
+													overflow: 'hidden',
+													borderRadius: '50%',
+													width: '32px',
+													height: '32px',
+													border: '1px solid #ddd',
+													backgroundColor: member.nameColor || '#333'
+												}}>
+													<div style={{
+														position: 'absolute',
+														top: 0,
+														left: 0,
+														width: '100%',
+														height: '100%',
+														backgroundColor: member.nameColor || '#333',
+														borderRadius: '50%',
+														pointerEvents: 'none'
+													}} />
+													<input
+														type="color"
+														value={member.nameColor || '#333'}
+														onChange={(e) => updateMember(index, { nameColor: e.target.value })}
+														style={{
+															position: 'relative',
+															width: '100%',
+															height: '100%',
+															border: 'none',
+															borderRadius: '50%',
+															cursor: 'pointer',
+															padding: 0,
+															margin: 0,
+															appearance: 'none',
+															WebkitAppearance: 'none',
+															MozAppearance: 'none',
+															overflow: 'hidden',
+															opacity: 0,
+															zIndex: 1
+														}}
+													/>
+												</label>
+					<TextControl
+													value={member.nameColor || '#333'}
+													onChange={(value) => updateMember(index, { nameColor: value })}
+													placeholder="#333"
+													style={{ flex: 1 }}
+												/>
+						</div>
+										</div>
+									)}
 								</div>
 
 								{/* Title Color */}
 								<div style={{ marginBottom: '15px' }}>
-									<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-										<label style={{ fontSize: '13px', fontWeight: 500 }}>
+									<div
+										style={{
+											display: 'flex',
+											alignItems: 'center',
+											justifyContent: 'space-between',
+											marginBottom: '8px',
+											cursor: 'pointer'
+										}}
+										onClick={() => {
+											const key = `titleColor-${index}`;
+											setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+										}}
+									>
+										<label style={{ fontSize: '13px', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
 											{__('Designation/Title Color:', 'team-testimonial-blocks-pro')}
 										</label>
-									</div>
-									<div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-										<label style={{
-											position: 'relative',
-											cursor: 'pointer',
-											flexShrink: 0,
-											display: 'inline-block',
-											overflow: 'hidden',
-											borderRadius: '50%',
-											width: '32px',
-											height: '32px',
-											border: '1px solid #ddd',
-											backgroundColor: member.titleColor || '#333'
-										}}>
-											<div style={{
-												position: 'absolute',
-												top: 0,
-												left: 0,
-												width: '100%',
-												height: '100%',
-												backgroundColor: member.titleColor || '#333',
-												borderRadius: '50%',
-												pointerEvents: 'none'
-											}} />
-											<input
-												type="color"
-												value={member.titleColor || '#333'}
-												onChange={(e) => updateMember(index, { titleColor: e.target.value })}
-												style={{
-													position: 'relative',
-													width: '100%',
-													height: '100%',
-													border: 'none',
-													borderRadius: '50%',
-													cursor: 'pointer',
-													padding: 0,
-													margin: 0,
-													appearance: 'none',
-													WebkitAppearance: 'none',
-													MozAppearance: 'none',
-													overflow: 'hidden',
-													opacity: 0,
-													zIndex: 1
-												}}
-											/>
-										</label>
-					<TextControl
-											value={member.titleColor || '#333'}
-											onChange={(value) => updateMember(index, { titleColor: value })}
-											placeholder="#333"
-											style={{ flex: 1 }}
+										<Button
+											isSmall
+											icon={edit}
+											onClick={(e) => {
+												e.stopPropagation();
+												const key = `titleColor-${index}`;
+												setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+											}}
+											style={{ minWidth: 'auto', padding: '4px' }}
 										/>
-						</div>
+									</div>
+									{expandedSections[`titleColor-${index}`] && (
+										<div style={{ paddingLeft: '8px', borderLeft: '2px solid #e0e0e0' }}>
+											<div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+												<label style={{
+													position: 'relative',
+													cursor: 'pointer',
+													flexShrink: 0,
+													display: 'inline-block',
+													overflow: 'hidden',
+													borderRadius: '50%',
+													width: '32px',
+													height: '32px',
+													border: '1px solid #ddd',
+													backgroundColor: member.titleColor || '#333'
+												}}>
+													<div style={{
+														position: 'absolute',
+														top: 0,
+														left: 0,
+														width: '100%',
+														height: '100%',
+														backgroundColor: member.titleColor || '#333',
+														borderRadius: '50%',
+														pointerEvents: 'none'
+													}} />
+													<input
+														type="color"
+														value={member.titleColor || '#333'}
+														onChange={(e) => updateMember(index, { titleColor: e.target.value })}
+														style={{
+															position: 'relative',
+															width: '100%',
+															height: '100%',
+															border: 'none',
+															borderRadius: '50%',
+															cursor: 'pointer',
+															padding: 0,
+															margin: 0,
+															appearance: 'none',
+															WebkitAppearance: 'none',
+															MozAppearance: 'none',
+															overflow: 'hidden',
+															opacity: 0,
+															zIndex: 1
+														}}
+													/>
+												</label>
+					<TextControl
+													value={member.titleColor || '#333'}
+													onChange={(value) => updateMember(index, { titleColor: value })}
+													placeholder="#333"
+													style={{ flex: 1 }}
+												/>
+											</div>
+										</div>
+									)}
 								</div>
 
 								{/* Bio Color */}
 								<div style={{ marginBottom: '15px' }}>
-									<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-										<label style={{ fontSize: '13px', fontWeight: 500 }}>
+									<div
+										style={{
+											display: 'flex',
+											alignItems: 'center',
+											justifyContent: 'space-between',
+											marginBottom: '8px',
+											cursor: 'pointer'
+										}}
+										onClick={() => {
+											const key = `bioColor-${index}`;
+											setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+										}}
+									>
+										<label style={{ fontSize: '13px', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
 											{__('Bio Color:', 'team-testimonial-blocks-pro')}
 										</label>
-									</div>
-									<div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-										<label style={{
-											position: 'relative',
-											cursor: 'pointer',
-											flexShrink: 0,
-											display: 'inline-block',
-											overflow: 'hidden',
-											borderRadius: '50%',
-											width: '32px',
-											height: '32px',
-											border: '1px solid #ddd',
-											backgroundColor: member.bioColor || '#333'
-										}}>
-											<div style={{
-												position: 'absolute',
-												top: 0,
-												left: 0,
-												width: '100%',
-												height: '100%',
-												backgroundColor: member.bioColor || '#333',
-												borderRadius: '50%',
-												pointerEvents: 'none'
-											}} />
-											<input
-												type="color"
-												value={member.bioColor || '#333'}
-												onChange={(e) => updateMember(index, { bioColor: e.target.value })}
-												style={{
-													position: 'relative',
-													width: '100%',
-													height: '100%',
-													border: 'none',
-													borderRadius: '50%',
-													cursor: 'pointer',
-													padding: 0,
-													margin: 0,
-													appearance: 'none',
-													WebkitAppearance: 'none',
-													MozAppearance: 'none',
-													overflow: 'hidden',
-													opacity: 0,
-													zIndex: 1
-												}}
-											/>
-										</label>
-					<TextControl
-											value={member.bioColor || '#333'}
-											onChange={(value) => updateMember(index, { bioColor: value })}
-											placeholder="#333"
-											style={{ flex: 1 }}
+										<Button
+											isSmall
+											icon={edit}
+											onClick={(e) => {
+												e.stopPropagation();
+												const key = `bioColor-${index}`;
+												setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+											}}
+											style={{ minWidth: 'auto', padding: '4px' }}
 										/>
 									</div>
+									{expandedSections[`bioColor-${index}`] && (
+										<div style={{ paddingLeft: '8px', borderLeft: '2px solid #e0e0e0' }}>
+											<div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+												<label style={{
+													position: 'relative',
+													cursor: 'pointer',
+													flexShrink: 0,
+													display: 'inline-block',
+													overflow: 'hidden',
+													borderRadius: '50%',
+													width: '32px',
+													height: '32px',
+													border: '1px solid #ddd',
+													backgroundColor: member.bioColor || '#333'
+												}}>
+													<div style={{
+														position: 'absolute',
+														top: 0,
+														left: 0,
+														width: '100%',
+														height: '100%',
+														backgroundColor: member.bioColor || '#333',
+														borderRadius: '50%',
+														pointerEvents: 'none'
+													}} />
+													<input
+														type="color"
+														value={member.bioColor || '#333'}
+														onChange={(e) => updateMember(index, { bioColor: e.target.value })}
+														style={{
+															position: 'relative',
+															width: '100%',
+															height: '100%',
+															border: 'none',
+															borderRadius: '50%',
+															cursor: 'pointer',
+															padding: 0,
+															margin: 0,
+															appearance: 'none',
+															WebkitAppearance: 'none',
+															MozAppearance: 'none',
+															overflow: 'hidden',
+															opacity: 0,
+															zIndex: 1
+														}}
+													/>
+												</label>
+												<TextControl
+													value={member.bioColor || '#333'}
+													onChange={(value) => updateMember(index, { bioColor: value })}
+													placeholder="#333"
+													style={{ flex: 1 }}
+												/>
+											</div>
+										</div>
+									)}
 								</div>
 
 								{/* Border */}
 								<div style={{ marginBottom: '15px' }}>
-									<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-										<label style={{ fontSize: '13px', fontWeight: 500 }}>
+									<div
+										style={{
+											display: 'flex',
+											alignItems: 'center',
+											justifyContent: 'space-between',
+											marginBottom: '8px',
+											cursor: 'pointer'
+										}}
+										onClick={() => {
+											const key = `border-${index}`;
+											setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+										}}
+									>
+										<label style={{ fontSize: '13px', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
 											{__('Border:', 'team-testimonial-blocks-pro')}
 										</label>
+										<Button
+											isSmall
+											icon={edit}
+											onClick={(e) => {
+												e.stopPropagation();
+												const key = `border-${index}`;
+												setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+											}}
+											style={{ minWidth: 'auto', padding: '4px' }}
+										/>
 									</div>
-									<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
+									{expandedSections[`border-${index}`] && (
+										<div style={{ paddingLeft: '8px', borderLeft: '2px solid #e0e0e0' }}>
+											<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
 								<div>
-											<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '4px' }}>
-												{__('Width', 'team-testimonial-blocks-pro')}
-											</label>
-											<div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
-												<TextControl
-													value={member.border?.width || '0px'}
+													<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+														{__('Width', 'team-testimonial-blocks-pro')}
+													</label>
+													<TextControl
+														value={member.border?.width || '0px'}
+														onChange={(value) => updateMember(index, {
+															border: { ...member.border, width: value }
+														})}
+														placeholder="0px"
+													/>
+								</div>
+												<div>
+													<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+														{__('Style', 'team-testimonial-blocks-pro')}
+													</label>
+													<SelectControl
+														value={member.border?.style || 'solid'}
+														options={[
+															{ label: 'Solid', value: 'solid' },
+															{ label: 'Dashed', value: 'dashed' },
+															{ label: 'Dotted', value: 'dotted' },
+															{ label: 'None', value: 'none' }
+														]}
+														onChange={(value) => updateMember(index, {
+															border: { ...member.border, style: value }
+														})}
+													/>
+						</div>
+											</div>
+											<div style={{ marginBottom: '12px' }}>
+												<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+													{__('Color:', 'team-testimonial-blocks-pro')}
+												</label>
+												<div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+													<label style={{
+														position: 'relative',
+														cursor: 'pointer',
+														flexShrink: 0,
+														display: 'inline-block',
+														overflow: 'hidden',
+														borderRadius: '50%',
+														width: '32px',
+														height: '32px',
+														border: '1px solid #ddd',
+														backgroundColor: member.border?.color || '#e0e0e0'
+													}}>
+														<div style={{
+															position: 'absolute',
+															top: 0,
+															left: 0,
+															width: '100%',
+															height: '100%',
+															backgroundColor: member.border?.color || '#e0e0e0',
+															borderRadius: '50%',
+															pointerEvents: 'none'
+														}} />
+														<input
+															type="color"
+															value={member.border?.color || '#e0e0e0'}
+															onChange={(e) => updateMember(index, {
+																border: { ...member.border, color: e.target.value }
+															})}
+															style={{
+																position: 'relative',
+																width: '100%',
+																height: '100%',
+																border: 'none',
+																borderRadius: '50%',
+																cursor: 'pointer',
+																padding: 0,
+																margin: 0,
+																appearance: 'none',
+																WebkitAppearance: 'none',
+																MozAppearance: 'none',
+																overflow: 'hidden',
+																opacity: 0,
+																zIndex: 1
+															}}
+														/>
+													</label>
+													<TextControl
+														value={member.border?.color || '#e0e0e0'}
+														onChange={(value) => updateMember(index, {
+															border: { ...member.border, color: value }
+														})}
+														placeholder="#e0e0e0"
+														style={{ flex: 1 }}
+													/>
+												</div>
+											</div>
+											<div style={{ marginBottom: '12px' }}>
+												<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+													{__('Sides', 'team-testimonial-blocks-pro')}
+												</label>
+												<SelectControl
+													value={member.border?.sides || 'all'}
+													options={[
+														{ label: 'All Sides', value: 'all' },
+														{ label: 'Top', value: 'top' },
+														{ label: 'Right', value: 'right' },
+														{ label: 'Bottom', value: 'bottom' },
+														{ label: 'Left', value: 'left' }
+													]}
 													onChange={(value) => updateMember(index, {
-														border: { ...member.border, width: value }
+														border: { ...member.border, sides: value }
+													})}
+												/>
+											</div>
+											<div>
+												<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+													{__('Radius', 'team-testimonial-blocks-pro')}
+												</label>
+												<TextControl
+													value={member.border?.radius || '0px'}
+													onChange={(value) => updateMember(index, {
+														border: { ...member.border, radius: value }
 													})}
 													placeholder="0px"
 												/>
-												<span style={{ fontSize: '12px', color: '#666' }}>PX</span>
-								</div>
+											</div>
 										</div>
-										<div>
-											<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '4px' }}>
-												{__('Style', 'team-testimonial-blocks-pro')}
-											</label>
-											<SelectControl
-												value={member.border?.style || 'solid'}
-												options={[
-													{ label: 'Solid', value: 'solid' },
-													{ label: 'Dashed', value: 'dashed' },
-													{ label: 'Dotted', value: 'dotted' },
-													{ label: 'None', value: 'none' }
-												]}
-												onChange={(value) => updateMember(index, {
-													border: { ...member.border, style: value }
-												})}
-											/>
-						</div>
-									</div>
-									<div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '8px' }}>
-										<label style={{
-											position: 'relative',
-											cursor: 'pointer',
-											flexShrink: 0,
-											display: 'inline-block',
-											overflow: 'hidden',
-											borderRadius: '50%',
-											width: '32px',
-											height: '32px',
-											border: '1px solid #ddd',
-											backgroundColor: member.border?.color || '#e0e0e0'
-										}}>
-											<div style={{
-												position: 'absolute',
-												top: 0,
-												left: 0,
-												width: '100%',
-												height: '100%',
-												backgroundColor: member.border?.color || '#e0e0e0',
-												borderRadius: '50%',
-												pointerEvents: 'none'
-											}} />
-											<input
-												type="color"
-												value={member.border?.color || '#e0e0e0'}
-												onChange={(e) => updateMember(index, {
-													border: { ...member.border, color: e.target.value }
-												})}
-												style={{
-													position: 'relative',
-													width: '100%',
-													height: '100%',
-													border: 'none',
-													borderRadius: '50%',
-													cursor: 'pointer',
-													padding: 0,
-													margin: 0,
-													appearance: 'none',
-													WebkitAppearance: 'none',
-													MozAppearance: 'none',
-													overflow: 'hidden',
-													opacity: 0,
-													zIndex: 1
-												}}
-											/>
-										</label>
-					<TextControl
-											value={member.border?.color || '#e0e0e0'}
-											onChange={(value) => updateMember(index, {
-												border: { ...member.border, color: value }
-											})}
-											placeholder="#e0e0e0"
-											style={{ flex: 1 }}
-										/>
-						</div>
-									<div>
-										<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '4px' }}>
-											{__('Radius', 'team-testimonial-blocks-pro')}
-										</label>
-										<div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
-					<TextControl
-												value={member.border?.radius || '0px'}
-												onChange={(value) => updateMember(index, {
-													border: { ...member.border, radius: value }
-												})}
-												placeholder="0px"
-											/>
-											<span style={{ fontSize: '12px', color: '#666' }}>PX</span>
-						</div>
-									</div>
+									)}
 								</div>
 
 								{/* Separator */}
 								<div style={{ marginBottom: '15px' }}>
-									<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-										<label style={{ fontSize: '13px', fontWeight: 500 }}>
+									<div
+										style={{
+											display: 'flex',
+											alignItems: 'center',
+											justifyContent: 'space-between',
+											marginBottom: '8px',
+											cursor: 'pointer'
+										}}
+										onClick={() => {
+											const key = `separator-${index}`;
+											setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+										}}
+									>
+										<label style={{ fontSize: '13px', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
 											{__('Separator:', 'team-testimonial-blocks-pro')}
 										</label>
-									</div>
-									<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
-										<div>
-											<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '4px' }}>
-												{__('Width', 'team-testimonial-blocks-pro')}
-											</label>
-					<TextControl
-												value={member.separator?.width || '20%'}
-												onChange={(value) => updateMember(index, {
-													separator: { ...member.separator, width: value }
-												})}
-												placeholder="20%"
-											/>
-						</div>
-										<div>
-											<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '4px' }}>
-												{__('Height', 'team-testimonial-blocks-pro')}
-											</label>
-											<div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
-					<TextControl
-													value={member.separator?.height || '3px'}
-													onChange={(value) => updateMember(index, {
-														separator: { ...member.separator, height: value }
-													})}
-													placeholder="3px"
-												/>
-												<span style={{ fontSize: '12px', color: '#666' }}>PX</span>
-						</div>
-										</div>
-									</div>
-									<div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-										<label style={{
-											position: 'relative',
-											cursor: 'pointer',
-											flexShrink: 0,
-											display: 'inline-block',
-											overflow: 'hidden',
-											borderRadius: '50%',
-											width: '32px',
-											height: '32px',
-											border: '1px solid #ddd',
-											backgroundColor: member.separator?.color || '#777'
-										}}>
-											<div style={{
-												position: 'absolute',
-												top: 0,
-												left: 0,
-												width: '100%',
-												height: '100%',
-												backgroundColor: member.separator?.color || '#777',
-												borderRadius: '50%',
-												pointerEvents: 'none'
-											}} />
-											<input
-												type="color"
-												value={member.separator?.color || '#777'}
-												onChange={(e) => updateMember(index, {
-													separator: { ...member.separator, color: e.target.value }
-												})}
-												style={{
-													position: 'relative',
-													width: '100%',
-													height: '100%',
-													border: 'none',
-													borderRadius: '50%',
-													cursor: 'pointer',
-													padding: 0,
-													margin: 0,
-													appearance: 'none',
-													WebkitAppearance: 'none',
-													MozAppearance: 'none',
-													overflow: 'hidden',
-													opacity: 0,
-													zIndex: 1
-												}}
-											/>
-										</label>
-										<TextControl
-											value={member.separator?.color || '#777'}
-											onChange={(value) => updateMember(index, {
-												separator: { ...member.separator, color: value }
-											})}
-											placeholder="#777"
-											style={{ flex: 1 }}
+										<Button
+											isSmall
+											icon={edit}
+											onClick={(e) => {
+												e.stopPropagation();
+												const key = `separator-${index}`;
+												setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+											}}
+											style={{ minWidth: 'auto', padding: '4px' }}
 										/>
 									</div>
+									{expandedSections[`separator-${index}`] && (
+										<div style={{ paddingLeft: '8px', borderLeft: '2px solid #e0e0e0' }}>
+											<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
+												<div>
+													<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+														{__('Width', 'team-testimonial-blocks-pro')}
+													</label>
+					<TextControl
+														value={member.separator?.width || '20%'}
+														onChange={(value) => updateMember(index, {
+															separator: { ...member.separator, width: value }
+														})}
+														placeholder="20%"
+													/>
+						</div>
+												<div>
+													<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+														{__('Height', 'team-testimonial-blocks-pro')}
+													</label>
+													<div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+					<TextControl
+															value={member.separator?.height || '3px'}
+															onChange={(value) => updateMember(index, {
+																separator: { ...member.separator, height: value }
+															})}
+															placeholder="3px"
+														/>
+														<span style={{ fontSize: '12px', color: '#666', fontWeight: 500 }}>PX</span>
+						</div>
+												</div>
+											</div>
+											<div>
+												<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+													{__('Color:', 'team-testimonial-blocks-pro')}
+												</label>
+												<div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+													<label style={{
+														position: 'relative',
+														cursor: 'pointer',
+														flexShrink: 0,
+														display: 'inline-block',
+														overflow: 'hidden',
+														borderRadius: '50%',
+														width: '32px',
+														height: '32px',
+														border: '1px solid #ddd',
+														backgroundColor: member.separator?.color || '#777'
+													}}>
+														<div style={{
+															position: 'absolute',
+															top: 0,
+															left: 0,
+															width: '100%',
+															height: '100%',
+															backgroundColor: member.separator?.color || '#777',
+															borderRadius: '50%',
+															pointerEvents: 'none'
+														}} />
+														<input
+															type="color"
+															value={member.separator?.color || '#777'}
+															onChange={(e) => updateMember(index, {
+																separator: { ...member.separator, color: e.target.value }
+															})}
+															style={{
+																position: 'relative',
+																width: '100%',
+																height: '100%',
+																border: 'none',
+																borderRadius: '50%',
+																cursor: 'pointer',
+																padding: 0,
+																margin: 0,
+																appearance: 'none',
+																WebkitAppearance: 'none',
+																MozAppearance: 'none',
+																overflow: 'hidden',
+																opacity: 0,
+																zIndex: 1
+															}}
+														/>
+													</label>
+					<TextControl
+														value={member.separator?.color || '#777'}
+														onChange={(value) => updateMember(index, {
+															separator: { ...member.separator, color: value }
+														})}
+														placeholder="#777"
+														style={{ flex: 1 }}
+													/>
+						</div>
+											</div>
+										</div>
+									)}
 								</div>
 
 								{/* Social Icon Colors */}
 								<div style={{ marginBottom: '15px' }}>
-									<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-										<label style={{ fontSize: '13px', fontWeight: 500 }}>
+									<div
+										style={{
+											display: 'flex',
+											alignItems: 'center',
+											justifyContent: 'space-between',
+											marginBottom: '8px',
+											cursor: 'pointer'
+										}}
+										onClick={() => {
+											const key = `socialIconColors-${index}`;
+											setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+										}}
+									>
+										<label style={{ fontSize: '13px', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
 											{__('Social Icon Colors:', 'team-testimonial-blocks-pro')}
 										</label>
-									</div>
-									<div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '8px' }}>
-										<label style={{ fontSize: '12px', color: '#666' }}>
-											{__('Color:', 'team-testimonial-blocks-pro')}
-										</label>
-										<label style={{
-											position: 'relative',
-											cursor: 'pointer',
-											flexShrink: 0,
-											display: 'inline-block',
-											overflow: 'hidden',
-											borderRadius: '50%',
-											width: '32px',
-											height: '32px',
-											border: '1px solid #ddd',
-											backgroundColor: member.socialIconColors?.color || '#ffffff'
-										}}>
-											<div style={{
-												position: 'absolute',
-												top: 0,
-												left: 0,
-												width: '100%',
-												height: '100%',
-												backgroundColor: member.socialIconColors?.color || '#ffffff',
-												borderRadius: '50%',
-												pointerEvents: 'none'
-											}} />
-											<input
-												type="color"
-												value={member.socialIconColors?.color || '#ffffff'}
-												onChange={(e) => updateMember(index, {
-													socialIconColors: { ...member.socialIconColors, color: e.target.value }
-												})}
-												style={{
-													position: 'relative',
-													width: '100%',
-													height: '100%',
-													border: 'none',
-													borderRadius: '50%',
-													cursor: 'pointer',
-													padding: 0,
-													margin: 0,
-													appearance: 'none',
-													WebkitAppearance: 'none',
-													MozAppearance: 'none',
-													overflow: 'hidden',
-													opacity: 0,
-													zIndex: 1
-												}}
-											/>
-										</label>
-										<TextControl
-											value={member.socialIconColors?.color || '#ffffff'}
-											onChange={(value) => updateMember(index, {
-												socialIconColors: { ...member.socialIconColors, color: value }
-											})}
-											placeholder="#ffffff"
-											style={{ flex: 1 }}
+										<Button
+											isSmall
+											icon={edit}
+											onClick={(e) => {
+												e.stopPropagation();
+												const key = `socialIconColors-${index}`;
+												setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+											}}
+											style={{ minWidth: 'auto', padding: '4px' }}
 										/>
 									</div>
-									<div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-										<label style={{ fontSize: '12px', color: '#666' }}>
-											{__('Background:', 'team-testimonial-blocks-pro')}
-										</label>
-										<label style={{
-											position: 'relative',
-											cursor: 'pointer',
-											flexShrink: 0,
-											display: 'inline-block',
-											overflow: 'hidden',
-											borderRadius: '50%',
-											width: '32px',
-											height: '32px',
-											border: '1px solid #ddd'
-										}}>
-											<input
-												type="color"
-												value={member.socialIconColors?.bg || '#4527a4'}
-												onChange={(e) => updateMember(index, {
-													socialIconColors: { ...member.socialIconColors, bg: e.target.value }
-												})}
-												style={{
-													width: '100%',
-													height: '100%',
-													border: 'none',
-													borderRadius: '50%',
-													cursor: 'pointer',
-													padding: 0,
-													margin: 0,
-													appearance: 'none',
-													WebkitAppearance: 'none',
-													MozAppearance: 'none',
-													overflow: 'hidden',
-													background: 'transparent'
-												}}
-											/>
-										</label>
-										<TextControl
-											value={member.socialIconColors?.bg || '#4527a4'}
-											onChange={(value) => updateMember(index, {
-												socialIconColors: { ...member.socialIconColors, bg: value }
-											})}
-											placeholder="#4527a4"
-											style={{ flex: 1 }}
-										/>
-									</div>
+									{expandedSections[`socialIconColors-${index}`] && (
+										<div style={{ paddingLeft: '8px', borderLeft: '2px solid #e0e0e0' }}>
+											<div style={{ marginBottom: '12px' }}>
+												<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+													{__('Color:', 'team-testimonial-blocks-pro')}
+												</label>
+												<div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+													<label style={{
+														position: 'relative',
+														cursor: 'pointer',
+														flexShrink: 0,
+														display: 'inline-block',
+														overflow: 'hidden',
+														borderRadius: '50%',
+														width: '32px',
+														height: '32px',
+														border: '1px solid #ddd',
+														backgroundColor: member.socialIconColors?.color || '#ffffff'
+													}}>
+														<div style={{
+															position: 'absolute',
+															top: 0,
+															left: 0,
+															width: '100%',
+															height: '100%',
+															backgroundColor: member.socialIconColors?.color || '#ffffff',
+															borderRadius: '50%',
+															pointerEvents: 'none'
+														}} />
+														<input
+															type="color"
+															value={member.socialIconColors?.color || '#ffffff'}
+															onChange={(e) => updateMember(index, {
+																socialIconColors: { ...member.socialIconColors, color: e.target.value }
+															})}
+															style={{
+																position: 'relative',
+																width: '100%',
+																height: '100%',
+																border: 'none',
+																borderRadius: '50%',
+																cursor: 'pointer',
+																padding: 0,
+																margin: 0,
+																appearance: 'none',
+																WebkitAppearance: 'none',
+																MozAppearance: 'none',
+																overflow: 'hidden',
+																opacity: 0,
+																zIndex: 1
+															}}
+														/>
+													</label>
+					<TextControl
+														value={member.socialIconColors?.color || '#ffffff'}
+														onChange={(value) => updateMember(index, {
+															socialIconColors: { ...member.socialIconColors, color: value }
+														})}
+														placeholder="#ffffff"
+														style={{ flex: 1 }}
+													/>
+						</div>
+											</div>
+											<div>
+												<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+													{__('Background:', 'team-testimonial-blocks-pro')}
+												</label>
+												<div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+													<label style={{
+														position: 'relative',
+														cursor: 'pointer',
+														flexShrink: 0,
+														display: 'inline-block',
+														overflow: 'hidden',
+														borderRadius: '50%',
+														width: '32px',
+														height: '32px',
+														border: '1px solid #ddd',
+														backgroundColor: member.socialIconColors?.bg || '#4527a4'
+													}}>
+														<div style={{
+															position: 'absolute',
+															top: 0,
+															left: 0,
+															width: '100%',
+															height: '100%',
+															backgroundColor: member.socialIconColors?.bg || '#4527a4',
+															borderRadius: '50%',
+															pointerEvents: 'none'
+														}} />
+														<input
+															type="color"
+															value={member.socialIconColors?.bg || '#4527a4'}
+															onChange={(e) => updateMember(index, {
+																socialIconColors: { ...member.socialIconColors, bg: e.target.value }
+															})}
+															style={{
+																position: 'relative',
+																width: '100%',
+																height: '100%',
+																border: 'none',
+																borderRadius: '50%',
+																cursor: 'pointer',
+																padding: 0,
+																margin: 0,
+																appearance: 'none',
+																WebkitAppearance: 'none',
+																MozAppearance: 'none',
+																overflow: 'hidden',
+																opacity: 0,
+																zIndex: 1
+															}}
+														/>
+													</label>
+													<TextControl
+														value={member.socialIconColors?.bg || '#4527a4'}
+														onChange={(value) => updateMember(index, {
+															socialIconColors: { ...member.socialIconColors, bg: value }
+														})}
+														placeholder="#4527a4"
+														style={{ flex: 1 }}
+													/>
+												</div>
+											</div>
+										</div>
+									)}
 								</div>
 
 								{/* Shadow */}
 								<div style={{ marginBottom: '15px' }}>
-									<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-										<label style={{ fontSize: '13px', fontWeight: 500 }}>
+									<div
+										style={{
+											display: 'flex',
+											alignItems: 'center',
+											justifyContent: 'space-between',
+											marginBottom: '8px',
+											cursor: 'pointer'
+										}}
+										onClick={() => {
+											const key = `shadow-${index}`;
+											setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+										}}
+									>
+										<label style={{ fontSize: '13px', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
 											{__('Shadow:', 'team-testimonial-blocks-pro')}
-						</label>
+										</label>
+										<Button
+											isSmall
+											icon={edit}
+											onClick={(e) => {
+												e.stopPropagation();
+												const key = `shadow-${index}`;
+												setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+											}}
+											style={{ minWidth: 'auto', padding: '4px' }}
+										/>
 									</div>
-									<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
-										<div>
-											<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '4px' }}>
-												{__('H-Offset', 'team-testimonial-blocks-pro')}
-											</label>
-											<div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
-												<TextControl
-													value={member.shadow?.[0]?.hOffset || '0px'}
-													onChange={(value) => {
-														const newShadow = member.shadow && member.shadow.length > 0 ? [...member.shadow] : [{}];
-														newShadow[0] = { ...newShadow[0], hOffset: value };
-														updateMember(index, { shadow: newShadow });
-													}}
-													placeholder="0px"
-												/>
-												<span style={{ fontSize: '12px', color: '#666' }}>PX</span>
+									{expandedSections[`shadow-${index}`] && (
+										<div style={{ paddingLeft: '8px', borderLeft: '2px solid #e0e0e0' }}>
+											<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
+												<div>
+													<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+														{__('H-Offset', 'team-testimonial-blocks-pro')}
+													</label>
+													<TextControl
+														value={member.shadow?.[0]?.hOffset || '0px'}
+														onChange={(value) => {
+															const newShadow = member.shadow && member.shadow.length > 0 ? [...member.shadow] : [{}];
+															newShadow[0] = { ...newShadow[0], hOffset: value };
+															updateMember(index, { shadow: newShadow });
+														}}
+														placeholder="0px"
+													/>
+												</div>
+												<div>
+													<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+														{__('V-Offset', 'team-testimonial-blocks-pro')}
+													</label>
+													<TextControl
+														value={member.shadow?.[0]?.vOffset || '0px'}
+														onChange={(value) => {
+															const newShadow = member.shadow && member.shadow.length > 0 ? [...member.shadow] : [{}];
+															newShadow[0] = { ...newShadow[0], vOffset: value };
+															updateMember(index, { shadow: newShadow });
+														}}
+														placeholder="0px"
+													/>
+												</div>
 											</div>
-										</div>
-										<div>
-											<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '4px' }}>
-												{__('V-Offset', 'team-testimonial-blocks-pro')}
-											</label>
-											<div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
-						<TextControl
-													value={member.shadow?.[0]?.vOffset || '0px'}
-													onChange={(value) => {
-														const newShadow = member.shadow && member.shadow.length > 0 ? [...member.shadow] : [{}];
-														newShadow[0] = { ...newShadow[0], vOffset: value };
-														updateMember(index, { shadow: newShadow });
-													}}
-													placeholder="0px"
-												/>
-												<span style={{ fontSize: '12px', color: '#666' }}>PX</span>
-					</div>
-										</div>
-									</div>
-									<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
-										<div>
-											<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '4px' }}>
-												{__('Blur', 'team-testimonial-blocks-pro')}
-						</label>
-											<div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
-												<TextControl
-													value={member.shadow?.[0]?.blur || '0px'}
-													onChange={(value) => {
-														const newShadow = member.shadow && member.shadow.length > 0 ? [...member.shadow] : [{}];
-														newShadow[0] = { ...newShadow[0], blur: value };
-														updateMember(index, { shadow: newShadow });
-													}}
-													placeholder="0px"
-												/>
-												<span style={{ fontSize: '12px', color: '#666' }}>PX</span>
+											<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
+												<div>
+													<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+														{__('Blur', 'team-testimonial-blocks-pro')}
+													</label>
+													<TextControl
+														value={member.shadow?.[0]?.blur || '0px'}
+														onChange={(value) => {
+															const newShadow = member.shadow && member.shadow.length > 0 ? [...member.shadow] : [{}];
+															newShadow[0] = { ...newShadow[0], blur: value };
+															updateMember(index, { shadow: newShadow });
+														}}
+														placeholder="0px"
+													/>
+												</div>
+												<div>
+													<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+														{__('Spread', 'team-testimonial-blocks-pro')}
+													</label>
+													<TextControl
+														value={member.shadow?.[0]?.spread || '0px'}
+														onChange={(value) => {
+															const newShadow = member.shadow && member.shadow.length > 0 ? [...member.shadow] : [{}];
+															newShadow[0] = { ...newShadow[0], spread: value };
+															updateMember(index, { shadow: newShadow });
+														}}
+														placeholder="0px"
+													/>
+												</div>
 											</div>
-										</div>
-										<div>
-											<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '4px' }}>
-												{__('Spread', 'team-testimonial-blocks-pro')}
-											</label>
-											<div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
-						<TextControl
-													value={member.shadow?.[0]?.spread || '0px'}
-													onChange={(value) => {
-														const newShadow = member.shadow && member.shadow.length > 0 ? [...member.shadow] : [{}];
-														newShadow[0] = { ...newShadow[0], spread: value };
-														updateMember(index, { shadow: newShadow });
-													}}
-													placeholder="0px"
-												/>
-												<span style={{ fontSize: '12px', color: '#666' }}>PX</span>
-					</div>
-										</div>
-									</div>
 									<div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
 										<label style={{
 											position: 'relative',
@@ -1082,50 +1317,77 @@ export default function Edit( { attributes, setAttributes } ) {
 											style={{ flex: 1 }}
 										/>
 									</div>
+									</div>
+									)}
 								</div>
 
 								{/* Photo Border */}
 								<div style={{ marginBottom: '15px' }}>
-									<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-										<label style={{ fontSize: '13px', fontWeight: 500 }}>
+									<div
+										style={{
+											display: 'flex',
+											alignItems: 'center',
+											justifyContent: 'space-between',
+											marginBottom: '8px',
+											cursor: 'pointer'
+										}}
+										onClick={() => {
+											const key = `photoBorder-${index}`;
+											setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+										}}
+									>
+										<label style={{ fontSize: '13px', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
 											{__('Photo Border:', 'team-testimonial-blocks-pro')}
-										</label>
+						</label>
+										<Button
+											isSmall
+											icon={edit}
+											onClick={(e) => {
+												e.stopPropagation();
+												const key = `photoBorder-${index}`;
+												setExpandedSections({ ...expandedSections, [key]: !expandedSections[key] });
+											}}
+											style={{ minWidth: 'auto', padding: '4px' }}
+										/>
 									</div>
-									<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
-										<div>
-											<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '4px' }}>
-												{__('Width', 'team-testimonial-blocks-pro')}
-											</label>
-											<div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
-												<TextControl
-													value={member.photoBorder?.width || '0px'}
-													onChange={(value) => updateMember(index, {
-														photoBorder: { ...member.photoBorder, width: value }
-													})}
-													placeholder="0px"
-												/>
-												<span style={{ fontSize: '12px', color: '#666' }}>PX</span>
+									{expandedSections[`photoBorder-${index}`] && (
+										<div style={{ paddingLeft: '8px', borderLeft: '2px solid #e0e0e0' }}>
+											<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
+												<div>
+													<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+														{__('Width', 'team-testimonial-blocks-pro')}
+													</label>
+						<TextControl
+														value={member.photoBorder?.width || '0px'}
+														onChange={(value) => updateMember(index, {
+															photoBorder: { ...member.photoBorder, width: value }
+														})}
+														placeholder="0px"
+						/>
+					</div>
+												<div>
+													<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+														{__('Style', 'team-testimonial-blocks-pro')}
+						</label>
+													<SelectControl
+														value={member.photoBorder?.style || 'solid'}
+														options={[
+															{ label: 'Solid', value: 'solid' },
+															{ label: 'Dashed', value: 'dashed' },
+															{ label: 'Dotted', value: 'dotted' },
+															{ label: 'None', value: 'none' }
+														]}
+														onChange={(value) => updateMember(index, {
+															photoBorder: { ...member.photoBorder, style: value }
+														})}
+													/>
+												</div>
 											</div>
-										</div>
-										<div>
-											<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '4px' }}>
-												{__('Style', 'team-testimonial-blocks-pro')}
-											</label>
-											<SelectControl
-												value={member.photoBorder?.style || 'solid'}
-												options={[
-													{ label: 'Solid', value: 'solid' },
-													{ label: 'Dashed', value: 'dashed' },
-													{ label: 'Dotted', value: 'dotted' },
-													{ label: 'None', value: 'none' }
-												]}
-												onChange={(value) => updateMember(index, {
-													photoBorder: { ...member.photoBorder, style: value }
-												})}
-											/>
-										</div>
-									</div>
-									<div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '8px' }}>
+											<div style={{ marginBottom: '12px' }}>
+												<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+													{__('Color:', 'team-testimonial-blocks-pro')}
+												</label>
+												<div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
 										<label style={{
 											position: 'relative',
 											cursor: 'pointer',
@@ -1172,27 +1434,30 @@ export default function Edit( { attributes, setAttributes } ) {
 												}}
 											/>
 										</label>
-										<TextControl
+						<TextControl
 											value={member.photoBorder?.color || '#e0e0e0'}
 											onChange={(value) => updateMember(index, {
 												photoBorder: { ...member.photoBorder, color: value }
 											})}
 											placeholder="#e0e0e0"
 											style={{ flex: 1 }}
-										/>
-									</div>
-									<div>
-										<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '4px' }}>
-											{__('Radius', 'team-testimonial-blocks-pro')}
-										</label>
-										<TextControl
-											value={member.photoBorder?.radius || '50%'}
-											onChange={(value) => updateMember(index, {
-												photoBorder: { ...member.photoBorder, radius: value }
-											})}
-											help={__('e.g., 50% for circle, 0px for square', 'team-testimonial-blocks-pro')}
-										/>
-									</div>
+						/>
+					</div>
+											</div>
+											<div>
+												<label style={{ fontSize: '12px', color: '#666', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+													{__('Radius', 'team-testimonial-blocks-pro')}
+												</label>
+												<TextControl
+													value={member.photoBorder?.radius || '50%'}
+													onChange={(value) => updateMember(index, {
+														photoBorder: { ...member.photoBorder, radius: value }
+													})}
+													help={__('e.g., 50% for circle, 0px for square', 'team-testimonial-blocks-pro')}
+												/>
+											</div>
+										</div>
+									)}
 								</div>
 							</div>
 
@@ -1308,7 +1573,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 				<PanelBody title={__('Elements', 'team-testimonial-blocks-pro')} initialOpen={false}>
 					<ToggleControl
-						label={__('Show Title', 'team-testimonial-blocks-pro')}
+						label={__('Show Designation/Title', 'team-testimonial-blocks-pro')}
 						checked={isTitle}
 						onChange={(value) => setAttributes({ isTitle: value })}
 					/>
@@ -1337,7 +1602,41 @@ export default function Edit( { attributes, setAttributes } ) {
 
 			<div {...blockProps}>
 				<div className="ttbp-team-members" style={gridStyles}>
-					{members.map((member, index) => (
+					{members.map((member, index) => {
+						// Build border style for editor preview
+						const borderStyles = {
+							border: 'none' // Default: no border
+						};
+
+						// Override with selection border if this member is selected
+						if (index === selectedMemberIndex) {
+							borderStyles.border = '2px solid #0073aa';
+						} else if (member.border?.width && member.border?.width !== '0px' && member.border?.style && member.border?.style !== 'none') {
+							const borderWidth = member.border.width;
+							const borderStyleValue = member.border.style;
+							const borderColor = member.border.color || '#e0e0e0';
+
+							// Handle border sides
+							if (member.border?.sides && member.border.sides !== 'all') {
+								// Reset all borders first
+								borderStyles.border = 'none';
+								// Apply border to specific side
+								if (member.border.sides === 'top') {
+									borderStyles.borderTop = `${borderWidth} ${borderStyleValue} ${borderColor}`;
+								} else if (member.border.sides === 'right') {
+									borderStyles.borderRight = `${borderWidth} ${borderStyleValue} ${borderColor}`;
+								} else if (member.border.sides === 'bottom') {
+									borderStyles.borderBottom = `${borderWidth} ${borderStyleValue} ${borderColor}`;
+								} else if (member.border.sides === 'left') {
+									borderStyles.borderLeft = `${borderWidth} ${borderStyleValue} ${borderColor}`;
+								}
+							} else {
+								// Apply border to all sides
+								borderStyles.border = `${borderWidth} ${borderStyleValue} ${borderColor}`;
+							}
+						}
+
+						return (
 						<div
 							key={index}
 							className="ttbp-team-member"
@@ -1348,7 +1647,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								borderRadius: member.border?.radius || '0px',
 								padding: `${padding.vertical} ${padding.horizontal}`,
 								cursor: 'pointer',
-								border: index === selectedMemberIndex ? '2px solid #0073aa' : '1px solid #e0e0e0',
+								...borderStyles,
 								transition: 'border-color 0.2s ease'
 							}}
 						>
@@ -1368,7 +1667,8 @@ export default function Edit( { attributes, setAttributes } ) {
 										position: 'relative',
 										cursor: 'pointer',
 										aspectRatio: '1',
-										objectFit: 'cover'
+										objectFit: 'cover',
+										display: 'inline-block'
 									}}>
 										<img
 											src={member.photo.url}
@@ -1377,7 +1677,11 @@ export default function Edit( { attributes, setAttributes } ) {
 												width: '100%',
 												height: '100%',
 												display: 'block',
-												objectFit: 'cover'
+												objectFit: 'cover',
+												borderRadius: member.photoBorder?.radius || '50%',
+												border: (member.photoBorder?.width && member.photoBorder?.width !== '0px' && member.photoBorder?.style && member.photoBorder?.style !== 'none')
+													? `${member.photoBorder.width} ${member.photoBorder.style} ${member.photoBorder.color || '#e0e0e0'}`
+													: 'none'
 											}}
 										/>
 										<MediaUploadCheck>
@@ -1730,7 +2034,8 @@ export default function Edit( { attributes, setAttributes } ) {
 								)}
 							</div>
 						</div>
-					))}
+						);
+					})}
 				</div>
 			</div>
 		</>

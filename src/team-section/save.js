@@ -1,11 +1,11 @@
 /**
  * Team Section Block Save Component
- * 
+ *
  * SECURITY NOTES:
  * - All content is properly escaped
  * - URLs are validated
  * - HTML is sanitized
- * 
+ *
  * @see includes/security.php for server-side sanitization functions
  */
 import { useBlockProps } from '@wordpress/block-editor';
@@ -57,11 +57,42 @@ export default function save( { attributes } ) {
 		<div {...blockProps}>
 			<div className="ttbp-team-members" style={gridStyles}>
 				{members.map((member, index) => {
+					// Initialize border styles - always set to override CSS
+					const borderStyles = {
+						border: 'none'
+					};
+
+					// Apply border styles if border is configured
+					const borderWidth = member.border?.width || '0px';
+					const borderStyle = member.border?.style || 'none';
+					const borderColor = member.border?.color || '#e0e0e0';
+					
+					// Check if border should be applied (width is not 0px and style is not none)
+					if (borderWidth && borderWidth !== '0px' && borderWidth !== '0' && borderStyle && borderStyle !== 'none') {
+						// Handle border sides
+						if (member.border?.sides && member.border.sides !== 'all') {
+							// Apply border to specific side
+							if (member.border.sides === 'top') {
+								borderStyles.borderTop = `${borderWidth} ${borderStyle} ${borderColor}`;
+							} else if (member.border.sides === 'right') {
+								borderStyles.borderRight = `${borderWidth} ${borderStyle} ${borderColor}`;
+							} else if (member.border.sides === 'bottom') {
+								borderStyles.borderBottom = `${borderWidth} ${borderStyle} ${borderColor}`;
+							} else if (member.border.sides === 'left') {
+								borderStyles.borderLeft = `${borderWidth} ${borderStyle} ${borderColor}`;
+							}
+						} else {
+							// Apply border to all sides
+							borderStyles.border = `${borderWidth} ${borderStyle} ${borderColor}`;
+						}
+					}
+
 					const memberStyles = {
 						textAlign: textAlign,
 						backgroundColor: member.background?.color || '#ffffff',
 						borderRadius: member.border?.radius || '0px',
 						padding: `${padding.vertical} ${padding.horizontal}`,
+						...borderStyles // Spread border styles to ensure they're applied
 					};
 
 					// Add box shadow if exists
@@ -95,7 +126,8 @@ export default function save( { attributes } ) {
 											? '0 20px 0 0' 
 											: `${photoMargin.bottom} auto ${photoMargin.bottom} auto`,
 										borderRadius: member.photoBorder?.radius || '50%',
-										overflow: 'hidden'
+										overflow: 'hidden',
+										display: 'inline-block'
 									}}
 								>
 									<img
@@ -106,15 +138,19 @@ export default function save( { attributes } ) {
 										style={{
 											width: '100%',
 											height: 'auto',
-											display: 'block'
+											display: 'block',
+											borderRadius: member.photoBorder?.radius || '50%',
+											border: (member.photoBorder?.width && member.photoBorder?.width !== '0px' && member.photoBorder?.style && member.photoBorder?.style !== 'none')
+												? `${member.photoBorder.width} ${member.photoBorder.style} ${member.photoBorder.color || '#e0e0e0'}`
+												: 'none'
 										}}
 									/>
 								</div>
 							)}
 							<div className="member-details">
 								{member.name && (
-									<h4 
-										className="member-name" 
+									<h4
+										className="member-name"
 										style={{
 											color: member.nameColor || '#333333',
 											margin: `0 0 ${nameMargin.bottom} 0`
@@ -125,8 +161,8 @@ export default function save( { attributes } ) {
 									</h4>
 								)}
 								{isTitle && member.title && (
-									<p 
-										className="member-title" 
+									<p
+										className="member-title"
 										style={{
 											color: member.titleColor || '#333333',
 											margin: `0 0 ${titleMargin.bottom} 0`
@@ -137,8 +173,8 @@ export default function save( { attributes } ) {
 									</p>
 								)}
 								{isSep && (
-									<span 
-										className="member-separator" 
+									<span
+										className="member-separator"
 										style={{
 											display: 'block',
 											width: member.separator?.width || '20%',
@@ -149,8 +185,8 @@ export default function save( { attributes } ) {
 									></span>
 								)}
 								{isBio && member.bio && (
-									<p 
-										className="member-bio" 
+									<p
+										className="member-bio"
 										style={{
 											color: member.bioColor || '#333',
 											fontSize: '15px',
@@ -163,8 +199,8 @@ export default function save( { attributes } ) {
 									</p>
 								)}
 								{isSocial && member.social && member.social.length > 0 && (
-									<ul 
-										className="member-social" 
+									<ul
+										className="member-social"
 										style={{
 											justifyContent: textAlign === 'center' ? 'center' : textAlign === 'right' ? 'flex-end' : 'flex-start',
 											gap: socialIconMargin.horizontal || '10px'
